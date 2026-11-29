@@ -6,65 +6,19 @@
   <meta name="theme-color" content="#10131b">
   <title>Anime Companion — لوحة التحكم</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --page: #10131b;
-      --panel: #1a2030;
-      --line: #30394d;
-      --button: #29344a;
-      --accent: #72d6ff;
-      --text: #f4f7fb;
-      --muted: #aab5c7;
-    }
+    :root { color-scheme: dark; --page:#10131b; --panel:#1a2030; --line:#30394d; --button:#29344a; --accent:#72d6ff; --text:#f4f7fb; --muted:#aab5c7; }
     * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px;
-      display: grid;
-      place-items: center;
-      background: var(--page);
-      color: var(--text);
-      font-family: system-ui, sans-serif;
-    }
-    main {
-      width: min(760px, 100%);
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--panel);
-    }
-    header { margin-bottom: 24px; text-align: center; }
-    h1 { margin: 0 0 8px; font-size: 1.65rem; }
-    header p { margin: 0; color: var(--muted); }
-    .controls { display: grid; gap: 14px; }
-    .control-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: center;
-      gap: 12px;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-    .row-title { grid-column: 1 / -1; color: var(--accent); }
-    button {
-      min-height: 48px;
-      padding: 10px;
-      border: 1px solid #43516a;
-      border-radius: 9px;
-      background: var(--button);
-      color: var(--text);
-      font: inherit;
-      cursor: pointer;
-    }
-    button:hover, button:focus-visible { border-color: var(--accent); }
-    @media (max-width: 520px) {
-      body { padding: 14px; }
-      main { padding: 18px; }
-      .control-row { gap: 8px; padding: 10px; }
-      button { padding: 9px 6px; font-size: .9rem; }
-    }
+    body { min-height:100vh; margin:0; padding:24px; display:grid; place-items:center; background:var(--page); color:var(--text); font-family:system-ui,sans-serif; }
+    main { width:min(760px,100%); padding:28px; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
+    header { margin-bottom:24px; text-align:center; }
+    h1 { margin:0 0 8px; font-size:1.65rem; }
+    header p { margin:0; color:var(--muted); }
+    .controls { display:grid; gap:14px; }
+    .control-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center; gap:12px; padding:14px; border:1px solid var(--line); border-radius:12px; }
+    .row-title { grid-column:1 / -1; color:var(--accent); }
+    button { min-height:48px; padding:10px; border:1px solid #43516a; border-radius:9px; background:var(--button); color:var(--text); font:inherit; cursor:pointer; }
+    button:hover, button:focus-visible { border-color:var(--accent); }
+    @media (max-width:520px) { body{padding:14px} main{padding:18px} .control-row{gap:8px;padding:10px} button{padding:9px 6px;font-size:.9rem} }
   </style>
 </head>
 <body>

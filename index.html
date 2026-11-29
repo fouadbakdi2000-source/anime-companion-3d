@@ -1,52 +1,102 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anime Companion - واجهة تحكّم بسيطة</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131b">
+  <title>Anime Companion — لوحة التحكم</title>
   <style>
-    :root { --bg: #0e0f14; --card:#171b22; --btn:#2b2f3a; --btnText:#fff; --accent:#4cc9f0; }
+    :root {
+      color-scheme: dark;
+      --page: #10131b;
+      --panel: #1a2030;
+      --line: #30394d;
+      --button: #29344a;
+      --accent: #72d6ff;
+      --text: #f4f7fb;
+      --muted: #aab5c7;
+    }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto; background: #11161d; color:#eaeff4; display:flex; justify-content:center; padding: 20px; }
-    .card { width: min(860px, 100%); background: #1a1f28; border-radius: 8px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
-    header { text-align: center; margin-bottom: 12px; }
-    h1 { font-size: 1.25rem; margin:0; }
-    .row { display:flex; justify-content: center; gap:12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.08); }
-    .row:first-of-type { border-top: 0; padding-top: 0; }
-    button { background: var(--btn); color: var(--btnText); border:1px solid #3a4350; padding:12px 18px; border-radius:6px; cursor: pointer; font-size: 14px; transition: transform .05s ease, background .2s; }
-    button:active { transform: scale(0.98); }
-    .row-label { font-size:12px; color:#aab3c2; align-self:flex-end; padding-right:6px; }
-    @media (max-width: 520px){
-      .row { flex-wrap: wrap; }
-      button { flex: 1 1 auto; min-width: 110px; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+    }
+    main {
+      width: min(760px, 100%);
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: 0 18px 50px #0006;
+    }
+    header { margin-bottom: 24px; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    header p { margin: 0; color: var(--muted); }
+    .controls { display: grid; gap: 14px; }
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .row-title { grid-column: 1 / -1; color: var(--accent); font-size: .9rem; }
+    button {
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid #43516a;
+      border-radius: 9px;
+      background: var(--button);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      body { padding: 14px; }
+      main { padding: 18px; }
+      .control-row { gap: 8px; padding: 10px; }
+      button { padding: 9px 6px; font-size: .9rem; }
     }
   </style>
 </head>
 <body>
-  <div class="card" dir="rtl">
+  <main>
     <header>
-      <h1>واجهة تحكّم افتراضية</h1>
-      <p>ثلاثة صفوف من الأزرار بدون تعشيش داخلي مع</p>
+      <h1>Anime Companion</h1>
+      <p>لوحة تحكم بسيطة — ثلاثة صفوف مستقلة</p>
     </header>
-
-    <div class="row" aria-label="Row 1 - تشغيل"><span class="row-label">Row 1</span>
-      <button>تشغيل</button>
-      <button>إيقاف مؤقت</button>
-      <button>إيقاف</button>
-    </div>
-    <div class="row" aria-label="Row 2 - التنقل"><span class="row-label">Row 2</span>
-      <button>السابق</button>
-      <button>التالي</button>
-      <button>عشوائي</button>
-    </div>
-    <div class="row" aria-label="Row 3 - الصوت والتفضيلات"><span class="row-label">Row 3</span>
-      <button>الصوت +</button>
-      <button>الصوت -</button>
-      <button>إعدادات</button>
-    </div>
-
+    <section class="controls" aria-label="أزرار التحكم">
+      <div class="control-row" aria-label="التحكم بالتشغيل">
+        <span class="row-title">التشغيل</span>
+        <button type="button">تشغيل</button>
+        <button type="button">إيقاف مؤقت</button>
+        <button type="button">إيقاف</button>
+      </div>
+      <div class="control-row" aria-label="التنقل">
+        <span class="row-title">التنقل</span>
+        <button type="button">السابق</button>
+        <button type="button">التالي</button>
+        <button type="button">عشوائي</button>
+      </div>
+      <div class="control-row" aria-label="الصوت والإعدادات">
+        <span class="row-title">الصوت والإعدادات</span>
+        <button type="button">الصوت +</button>
+        <button type="button">الصوت −</button>
+        <button type="button">الإعدادات</button>
+      </div>
+    </section>
     <script>
     </script>
-  </div>
+  </main>
 </body>
 </html>
